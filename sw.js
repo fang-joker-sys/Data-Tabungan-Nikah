@@ -1,6 +1,6 @@
 /* Service worker: website tetap terbuka saat sinyal lemah atau offline.
    Halaman selalu dicoba dari internet dulu, jadi pembaruan langsung terlihat. */
-var C = 'fadhil-dian-v1';
+var C = 'fadhil-dian-v2';
 var CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function (e) {
@@ -18,7 +18,8 @@ self.addEventListener('fetch', function (e) {
   if (r.method !== 'GET') return;
   if (u.origin === location.origin) {
     // jaringan dulu, cadangan dari cache
-    e.respondWith(fetch(r).then(function (res) {
+    // cache: 'no-cache' supaya selalu memeriksa versi terbaru ke server, bukan salinan lama di HP
+    e.respondWith(fetch(r.url, { cache: 'no-cache', credentials: 'same-origin' }).then(function (res) {
       if (res.ok) { var cp = res.clone(); caches.open(C).then(function (c) { c.put(r, cp); }); }
       return res;
     }).catch(function () {

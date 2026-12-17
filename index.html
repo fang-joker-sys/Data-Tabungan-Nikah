@@ -607,7 +607,7 @@ function ibCard(){if(STD||S.ib||!(DP||IOS))return'';return'<div class="card ib">
 addEventListener('beforeinstallprompt',function(e){e.preventDefault();DP=e;if(S.tab==='dash')ds(S.ds||'sum')});
 addEventListener('appinstalled',function(){DP=null;S.ib=1;sv();if(S.tab==='dash')ds(S.ds||'sum')});
 document.addEventListener('click',function(e){if(e.target.id==='ibY'&&DP){DP.prompt();DP.userChoice.then(function(){DP=null;ds(S.ds||'sum')})}else if(e.target.id==='ibN'){S.ib=1;sv();ds(S.ds||'sum')}});
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){r.update();document.addEventListener('visibilitychange',function(){if(!document.hidden)r.update()})}).catch(function(){});var swR=0,swH='serviceWorker' in navigator&&!!navigator.serviceWorker.controller;if(swH)navigator.serviceWorker.addEventListener('controllerchange',function(){if(swR++)return;if(!document.querySelector('input:focus,textarea:focus'))location.reload()});
 /* ===== Mulai ===== */
 $('p_paket').appendChild($('fn'));['rb','ngb','seb'].forEach(function(k){if($('bk_'+k))$('bk_'+k).value=S[k]||''});
 setPrev();rSy();dataHash();
