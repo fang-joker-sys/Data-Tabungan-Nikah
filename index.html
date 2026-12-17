@@ -93,6 +93,11 @@ a{color:var(--ac)}
 .pab{height:10px;border-radius:99px;background:var(--acs);overflow:hidden;margin:8px 0 4px}.pab i{display:block;height:100%;background:var(--ch);border-radius:99px}
 .pa{margin-bottom:10px}.pa .pn{font-size:17px}.pa .pp{color:var(--gold)}.ib{background:none;border:0;color:var(--mut);padding:6px;cursor:pointer;border-radius:8px;display:grid;place-items:center}.ib:hover{background:var(--acs)}
 .pad{display:inline-flex;gap:6px;align-items:center;width:auto;margin-bottom:10px}#nbh .fm input{width:100%;min-width:0;box-sizing:border-box;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:8px 10px}
+.tg{margin-bottom:12px}.tg.dn{border-color:var(--ok)}.tn{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--pk);color:var(--gold);font-weight:800;flex:none;margin-right:10px}.tg .tt{font-size:16.5px}
+.tgs{margin-top:10px;border-radius:10px;padding:9px 11px;font-size:13.5px;line-height:1.5}.tgs b{font-size:12px;letter-spacing:.05em;text-transform:uppercase}.tgs ul{margin:4px 0 0;padding-left:18px}.tgs li+li{margin-top:4px}
+.tgs.q{background:var(--lv)}.tgs.r{background:var(--bl)}.tgs.h{background:var(--pk)}
+.tgk{margin-top:12px;border-top:1px dashed var(--ln);padding-top:10px}.tgk b{font-size:13.5px}.tgk p{margin:2px 0 8px;font-size:14px}.tgk textarea{width:100%;box-sizing:border-box;font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:8px 10px;resize:vertical}
+.tgr{font-size:13px;line-height:1.5;padding-left:18px}.tgr li+li{margin-top:6px}.tgr a{color:var(--ac)}
 .nc{display:flex;gap:8px;align-items:center;cursor:pointer}.nc input{width:18px;height:18px;margin:0;accent-color:var(--ok);flex:none}
 .nc.d span{color:var(--mut);text-decoration:line-through}
 .nl{margin-top:10px}.nl h3{font-size:14px;margin:0 0 4px}.nl .t:last-of-type{border-bottom:0}
@@ -313,7 +318,7 @@ var GT=[100,200,300],
 GR=[['Tenda dan kursi',[[2.5,5],[4,8],[6,12]]],['Dekorasi pelaminan dan backdrop',[[2.5,10],[3,12],[4,15]]],['Sound system dan lampu',[[1,3],[1.5,3.5],[2,4]]],['Tambah daya listrik atau genset',[[0.5,2],[0.7,2.5],[1,3]]],['Meja, alat prasmanan, dan piring',[[0.5,2],[1,3],[1.5,4]]],['Kebersihan, keamanan, parkir, izin RT',[[0.5,1.5],[0.7,2],[1,2.5]]]],
 GG=[['Sewa gedung atau aula, termasuk kursi dan AC',[[3,8],[5,12],[8,20]]],['Dekorasi pelaminan dari vendor',[[5,12],[6,15],[8,18]]],['Sound dan lighting tambahan',[[0.5,2],[0.5,2.5],[1,3]]],['Biaya tambahan: jam lebih, kebersihan, keamanan',[[0.5,2],[0.7,2.5],[1,3]]],['Transport keluarga dan barang',[[0.5,1.5],[0.7,2],[1,2.5]]]],
 GP={r:[['Biaya tempat paling hemat','Suasana kekeluargaan, tetangga ikut membantu','Waktu acara lebih fleksibel'],['Repot pasang dan bongkar tenda','Bergantung cuaca','Parkir dan kapasitas terbatas, perlu izin lingkungan']],g:[['Praktis: kursi, AC, toilet, dan parkir tersedia','Aman dari hujan dan panas','Muat tamu lebih banyak'],['Biaya sewa tempat','Jam pakai terbatas, kadang wajib vendor rekanan','Perlu pesan jauh hari']]};
-function rAll(){var s=seT();B[1][3]=s.t[0];B[1][4]=s.t[1];lst('peran',PR);rBg();rTm();rTg();rNg();rLm();rSe();lst('sq',SQ);rChk();rNab();rNx();rNbTop();prog();rDash();rGdg();rEms()}
+function rAll(){var s=seT();B[1][3]=s.t[0];B[1][4]=s.t[1];lst('peran',PR);rBg();rTm();rTg();rNg();rLm();rSe();lst('sq',SQ);rChk();rNab();rNx();rNbTop();prog();rDash();rGdg();rEms();rTgs()}
 ['peran','bgt','tg','ngl','lml','sel','sq'].forEach(function(i){$(i).addEventListener('change',function(e){var id=e.target.dataset.id;if(!id)return;if(e.target.checked)S.done[id]=1;else delete S.done[id];sv();rAll()})});
 $('tm').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S.g=+b.dataset.g;sv();rAll()});
 $('mt').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S.mt=+b.dataset.m;sv();rAll()});
@@ -350,19 +355,20 @@ mah:'<path d="M16 26s-10-5.8-10-12.5a5 5 0 0 1 10-1.3 5 5 0 0 1 10 1.3C26 20.2 1
 syn:'<path d="M9.5 24a6 6 0 0 1-.6-12A8 8 0 0 1 24 12.5 5.8 5.8 0 0 1 23.5 24z" '+F_+'/><path d="M13 18.5l3-3 3 3M16 15.5V22"/>',
 gdg:'<rect x="4" y="7" width="13" height="19" rx="2" '+F_+'/><path d="M8 11.5h1.5M11.5 11.5H13M8 15.5h1.5M11.5 15.5H13M9.5 26v-4h2v4"/><path d="M18.5 18 23 14l4.5 4"/><path d="M19.5 17v9h7v-9"/>',
 ems:'<path d="M3.5 26l2.6-6.5h8.8l2.6 6.5z" '+F_+'/><path d="M14.5 26l2.6-6.5h8.8l2.6 6.5z" '+F_+'/><path d="M9 19.5l2.6-6.5h8.8l2.6 6.5"/><path d="M25 4v4.5M22.75 6.25h4.5"/><path d="M5.5 9v2.6M4.2 10.3h2.6"/>',
+tgs:'<path d="M16 8.5C13 6 8.5 5.5 4.5 6.5v18c4-1 8.5-.5 11.5 2 3-2.5 7.5-3 11.5-2v-18c-4-1-8.5-.5-11.5 2z" '+F_+'/><path d="M16 8.5v18"/><path d="M10 17.2s-2.6-1.6-2.6-3.3a1.3 1.3 0 0 1 2.6-.3 1.3 1.3 0 0 1 2.6.3c0 1.7-2.6 3.3-2.6 3.3zM22 17.2s-2.6-1.6-2.6-3.3a1.3 1.3 0 0 1 2.6-.3 1.3 1.3 0 0 1 2.6.3c0 1.7-2.6 3.3-2.6 3.3z"/>',
 all:'<rect x="5" y="5" width="9.5" height="9.5" rx="3" '+F_+'/><rect x="17.5" y="5" width="9.5" height="9.5" rx="3"/><rect x="5" y="17.5" width="9.5" height="9.5" rx="3"/><rect x="17.5" y="17.5" width="9.5" height="9.5" rx="3" '+F_+'/>'};
 function ico(k,c){return'<span class="ic" style="--c:'+(c||'#3D5AFE')+'"><svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(IC[k]||IC.all)+'</svg></span>'}
 var BLU='#3D5AFE',LAV='#9B7BEA',PNK='#EC5F9F',GLD='#D99A0B';
 var MI=[['dok','Dokumentasi','Foto kenangan berdua',PNK,'Kenangan dan data'],['syn','Sinkron dan cadangan','Berbagi data dengan pasangan',LAV,'Kenangan dan data'],
 ['lam','Lamaran','Lamaran, prewedding, cincin',LAV,'Acara'],['res','Resepsi','Budget, tamu, katering',BLU,'Acara'],['ngu','Ngunduh mantu','Syukuran pihak pria',PNK,'Acara'],['gdg','Gedung vs rumah','Bandingkan sewa gedung dan dekorasi rumah',LAV,'Acara'],
 ['paket','Paket','Bandingkan paket dan budget',BLU,'Budget dan uang'],['nab','Tabungan','Target dan setoran bulanan',PNK,'Budget dan uang'],['ems','Tabungan emas','Catat gram, modal, dan nilainya',GLD,'Budget dan uang'],['exp','Biaya aktual','Catat pengeluaran nyata',BLU,'Budget dan uang'],['mah','Mahar dan madu','Mahar dan bulan madu',PNK,'Budget dan uang'],
-['cek','Checklist','Peran dan langkah persiapan',BLU,'Persiapan'],['ses','Seserahan','Daftar barang dan checklist',PNK,'Persiapan'],['ven','Vendor','Harga, DP, pelunasan',LAV,'Persiapan']];
+['cek','Checklist','Peran dan langkah persiapan',BLU,'Persiapan'],['tgs','Tugas suami istri','Hak, kewajiban, dalil, dan rujukan',PNK,'Persiapan'],['ses','Seserahan','Daftar barang dan checklist',PNK,'Persiapan'],['ven','Vendor','Harga, DP, pelunasan',LAV,'Persiapan']];
 var QK=['cek','nab','ems','dok','gdg'],GRP=['Acara','Persiapan','Budget dan uang','Kenangan dan data'];
 function mItem(m,cls){return'<button class="'+cls+'" type="button" data-k="'+m[0]+'" style="--c:'+m[3]+'">'+ico(m[0],m[3])+'<span><b>'+m[1]+'</b><small>'+m[2]+'</small></span></button>'}
 function mGrid(){return ibCard()+'<h2 style="margin-top:4px">Menu cepat</h2><div class="mg">'+QK.map(function(k){return mItem(MI.filter(function(m){return m[0]===k})[0],'mi')}).join('')+'<button class="mi" type="button" data-open="1" style="--c:'+LAV+'">'+ico('all',LAV)+'<span><b>Semua menu</b><small>'+MI.length+' menu dalam 4 kelompok</small></span></button></div><h2>Ringkasan</h2>'}
 function rDrw(){$('drl').innerHTML='<button class="di'+(S.tab==='dash'&&(S.ds||'sum')==='sum'?' on':'')+'" type="button" data-k="dash" style="--c:'+BLU+'">'+ico('home',BLU)+'<span><b>Beranda</b><small>Dashboard dan ringkasan</small></span></button>'+GRP.map(function(g){return'<h3>'+g+'</h3>'+MI.filter(function(m){return m[4]===g}).map(function(m){var on=(S.tab==='dash'?S.ds:S.tab)===m[0];return mItem(m,'di'+(on?' on':''))}).join('')}).join('')}
 function nav(){var k=S.tab,s=k==='dash'?(S.ds||'sum'):'',home=k==='dash'&&s==='sum',m=MI.filter(function(x){return x[0]===(k==='dash'?s:k)})[0];$('bkw').hidden=home;$('pgt').innerHTML=home||!m?'':ico(m[0],m[3])+'<span>'+m[1]+'</span>'}
-var TB=[['dash','Dashboard'],['paket','Paket'],['lam','Lamaran'],['ses','Seserahan'],['res','Resepsi'],['ngu','Ngunduh'],['nab','Tabungan'],['cek','Checklist'],['dok','Dokumentasi'],['syn','Sinkron'],['gdg','Gedung vs rumah'],['ems','Tabungan emas']];
+var TB=[['dash','Dashboard'],['paket','Paket'],['lam','Lamaran'],['ses','Seserahan'],['res','Resepsi'],['ngu','Ngunduh'],['nab','Tabungan'],['cek','Checklist'],['dok','Dokumentasi'],['syn','Sinkron'],['gdg','Gedung vs rumah'],['ems','Tabungan emas'],['tgs','Tugas suami istri']];
 var MP={'Bandingkan paket':'paket','Budget kamu':'paket','Sederhana tapi tampak bagus':'paket','Lamaran dan prewedding':'lam','Cincin tunangan dan cincin nikah':'lam','Seserahan':'ses','Checklist persiapan seserahan':'ses','Checklist budget sederhana':'res','Tamu dan katering':'res','Ngunduh mantu (pihak pria)':'ngu','Pembagian peran':'cek','Checklist persiapan':'cek'};
 function tab(k){if(['ven','exp','mah'].indexOf(k)>-1){S.ds=k;k='dash'}S.tab=k;sv();document.querySelectorAll('.pnl').forEach(function(p){p.hidden=p.id!=='p_'+k});document.querySelectorAll('#tabs>button').forEach(function(b){b.classList.toggle('on',b.dataset.k===k)});$('dsub').hidden=k!=='dash';if(k==='nab')rNbTop();if(k==='dash')ds(S.ds||'sum');nav()}
 function build(){var tb=$('tabs'),pn=$('pn');TB.forEach(function(t){var b=document.createElement('button');b.textContent=t[1];b.dataset.k=t[0];tb.appendChild(b);var d=document.createElement('div');d.className='pnl';d.id='p_'+t[0];pn.appendChild(d)});var n=pn.parentNode.nextElementSibling,cur='paket';while(n){var nx=n.nextElementSibling;if(n.id!=='fn'){if(n.tagName==='H2')cur=MP[n.textContent]||cur;$('p_'+cur).appendChild(n)}n=nx}tb.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.s){ds(b.dataset.s);mn(0)}else{tab(b.dataset.k);if(b.dataset.k!=='dash')mn(0)}});$('p_dash').addEventListener('click',function(e){var b=e.target.closest('.ev,.mi');if(b&&b.dataset.k){tab(b.dataset.k);scrollTo(0,0)}})}
@@ -560,7 +566,7 @@ else{var g=t.closest&&t.closest('[data-ga]');if(g)lbAlb(+g.dataset.ga)}});
 function lbAlb(i){var ph=AL.ph||[];if(!ph.length)return;i=(i+ph.length)%ph.length;if(LB&&LB.u)URL.revokeObjectURL(LB.u);var p=ph[i];LB={album:1,i:i,z:{}};$('lbi').src=p.u+'=w1600-h1600';$('lbi').alt='Foto album '+(i+1);$('lbc').innerHTML='Album Google Photos<br><small>'+(i+1)+' dari '+ph.length+'</small>';var d=$('lbd');d.hidden=false;d.href=p.u+'=d';d.removeAttribute('download');d.target='_blank';d.rel='noopener noreferrer';$('lbs').hidden=true;$('lbx').hidden=true;$('lbp').hidden=$('lbn').hidden=ph.length<2;$('lb').hidden=false;$('lbt').focus()}
 $('p_ses').insertAdjacentHTML('beforeend','<div id="pf_ses"></div>');$('p_dok').innerHTML='<div id="alb"></div><div id="gd"></div><div id="pf_dok"></div>';S.albE=0;rAlb();var GH=gdHash();rGd();if(GH)tab('dok');pRender('ses');pRender('dok');
 /* ===== Sinkron data Fadhil & Dian ===== */
-var LOCALK={vz:1,tab:1,ds:1,albE:1,gd:1,me:1,alb:1,_m:1,ib:1},DEF={tier:0,budget:'',date:'',g:0,mt:0,ng:0,lt:10,gt:0,vq:[],rb:'',ngb:'',seb:'',nbT:50,nx:[],ni:{},ns:{},pa:[],em:[],eh:'',eg:'',vd:[],ex:[],mm:[],nl:{},done:{},cs:[],cc:[],nbS:'2027-03'},PV=null,SY={busy:0,again:0,t:0,rev:0,msg:'',tm:null};
+var LOCALK={vz:1,tgv:1,tab:1,ds:1,albE:1,gd:1,me:1,alb:1,_m:1,ib:1},DEF={tier:0,budget:'',date:'',g:0,mt:0,ng:0,lt:10,gt:0,vq:[],rb:'',ngb:'',seb:'',nbT:50,nx:[],ni:{},ns:{},pa:[],tk:{},em:[],eh:'',eg:'',vd:[],ex:[],mm:[],nl:{},done:{},cs:[],cc:[],nbS:'2027-03'},PV=null,SY={busy:0,again:0,t:0,rev:0,msg:'',tm:null};
 function cl(o){return JSON.parse(JSON.stringify(o===undefined?null:o))}
 function syncable(s){var o={};Object.keys(s).forEach(function(k){if(!LOCALK[k])o[k]=s[k]});o._m=s._m||{};return o}
 function setPrev(){PV={};Object.keys(S).forEach(function(k){if(!LOCALK[k])PV[k]=JSON.stringify(S[k])});PV.done=cl(S.done||{});PV.nl=cl(S.nl||{})}
@@ -653,6 +659,125 @@ function addEm(){var w=parseFloat($('emW').value),hh=nm($('emP').value);if(!(w>0
 document.addEventListener('click',function(e){var t=e.target;if(t.id==='emA')addEm();else if(t.dataset&&t.dataset.emx!==undefined){S.em.splice(+t.dataset.emx,1);sv();rEms()}});
 document.addEventListener('change',function(e){var t=e.target;if(t.id==='emH'||t.id==='emT'){S[t.id==='emH'?'eh':'eg']=t.value;sv();rEms()}});
 document.addEventListener('keydown',function(e){if(e.key==='Enter'&&/^em[WPC]$/.test(e.target.id)){e.preventDefault();addEm()}});
+/* ===== Tugas suami istri ===== */
+var TGR={
+qk:['Al-Qur’an terjemahan Kemenag','https://quran.kemenag.go.id/'],
+hd:['Kumpulan hadits (sunnah.com)','https://sunnah.com/'],
+uu:['UU No. 1 Tahun 1974 tentang Perkawinan','https://www.google.com/search?q=UU+No.+1+Tahun+1974+tentang+Perkawinan+peraturan.bpk.go.id'],
+khi:['Kompilasi Hukum Islam (Inpres No. 1 Tahun 1991)','https://www.google.com/search?q=Kompilasi+Hukum+Islam+Inpres+1+1991+pasal+77+80+83'],
+gl:['Gottman & Levenson (2000). The timing of divorce. Journal of Marriage and Family, 62(3), 737–745','https://doi.org/10.1111/j.1741-3737.2000.00737.x'],
+gc:['Gottman, Coan, Carrère & Swanson (1998). Predicting marital happiness and stability from newlywed interactions. Journal of Marriage and Family, 60(1), 5–22','https://doi.org/10.2307/353438'],
+gm:['Gottman, J. M. (1994). What Predicts Divorce? The Relationship Between Marital Processes and Marital Outcomes. Lawrence Erlbaum','https://www.google.com/search?q=Gottman+1994+What+Predicts+Divorce'],
+dw:['Dew, Britt & Huston (2012). Examining the relationship between financial issues and divorce. Family Relations, 61(4), 615–628','https://doi.org/10.1111/j.1741-3729.2012.00715.x'],
+pw:['Pew Research Center (2007). Modern Marriage: “I like hugs. I like kisses. But what I really love is help with the dishes.”','https://www.pewresearch.org/social-trends/2007/07/18/modern-marriage/'],
+sk:['Sarkadi dkk. (2008). Fathers’ involvement and children’s developmental outcomes: a systematic review. Acta Paediatrica, 97(2), 153–158','https://doi.org/10.1111/j.1651-2227.2007.00572.x'],
+st:['Stanley, Amato, Johnson & Markman (2006). Premarital education, marital quality, and marital stability. Journal of Family Psychology, 20(1), 117–126','https://doi.org/10.1037/0893-3200.20.1.117'],
+bps:['BPS, Statistik Indonesia 2024: jumlah perceraian menurut faktor penyebab','https://www.google.com/search?q=BPS+jumlah+perceraian+menurut+provinsi+dan+faktor+2023'],
+bw:['Kemenag, Bimbingan Perkawinan calon pengantin (modul Fondasi Keluarga Sakinah)','https://kemenag.go.id/'],
+bk:['BKKBN, Elsimil (Elektronik Siap Nikah dan Hamil) dan 8 fungsi keluarga (PP No. 87 Tahun 2014)','https://elsimil.bkkbn.go.id/']};
+var TGP=[['s','Suami'],['i','Istri'],['b','Bersama']];
+var TG={
+s:[
+['tg_s1','Memberi nafkah lahir','Makanan, pakaian, tempat tinggal, biaya rumah tangga, kesehatan, dan pendidikan anak, sesuai kemampuan dan secara baik (ma’ruf).',
+ ['QS Al-Baqarah 2:233: kewajiban ayah menanggung makan dan pakaian istri dengan cara yang patut.','QS Ath-Thalaq 65:6–7: tempatkan istri di tempat tinggalmu; yang berkelapangan memberi nafkah menurut kemampuannya.','HR Muslim no. 995: dinar yang paling besar pahalanya adalah yang dinafkahkan untuk keluarga.'],
+ ['Dew, Britt & Huston (2012): perselisihan soal uang lebih kuat memprediksi perceraian dibanding jenis perselisihan lain.'],
+ ['UU 1/1974 Pasal 34 ayat 1: suami wajib melindungi istri dan memberi keperluan hidup berumah tangga sesuai kemampuannya.','KHI Pasal 80 ayat 4: nafkah, kiswah, tempat kediaman, biaya rumah tangga, perawatan, pengobatan, dan pendidikan anak.','BPS 2023: faktor ekonomi adalah penyebab perceraian terbanyak kedua di Indonesia.'],
+ 'Berapa kebutuhan bulanan kita, siapa yang mengelola, dan bagaimana jika istri juga berpenghasilan?',['qk','hd','dw','uu','khi','bps']],
+['tg_s2','Memimpin dan melindungi dengan musyawarah','Kepemimpinan (qawwam) berarti tanggung jawab menjaga, bukan berkuasa sendiri. Keputusan penting diambil bersama.',
+ ['QS An-Nisa 4:34: laki-laki adalah qawwam (pemimpin, penanggung jawab) atas perempuan karena kelebihan dan nafkah yang ia berikan.','QS Asy-Syura 42:38: urusan mereka diputuskan dengan musyawarah.','HR Bukhari no. 893 dan Muslim no. 1829: setiap kalian pemimpin dan akan dimintai pertanggungjawaban; suami pemimpin atas keluarganya.'],
+ ['Gottman dkk. (1998): pernikahan lebih stabil dan bahagia ketika suami mau menerima pengaruh (masukan) dari istri.'],
+ ['UU 1/1974 Pasal 31: hak dan kedudukan suami dan istri seimbang; suami kepala keluarga dan istri ibu rumah tangga.','KHI Pasal 80 ayat 2: suami wajib melindungi istrinya.'],
+ 'Keputusan apa saja yang harus diputuskan berdua? Bagaimana jika kita berbeda pendapat?',['qk','hd','gc','uu','khi']],
+['tg_s3','Bergaul dengan baik dan lembut','Bersikap santun, memaafkan kekurangan, dan menjaga perasaan istri, terutama saat sedang berselisih.',
+ ['QS An-Nisa 4:19: pergaulilah mereka dengan cara yang baik (ma’ruf).','HR Tirmidzi no. 3895: sebaik-baik kalian adalah yang paling baik kepada keluarganya.','HR Muslim no. 1469: janganlah seorang mukmin membenci istrinya; jika ada sifat yang tidak disukai, ada sifat lain yang ia sukai.','HR Bukhari no. 5186 dan Muslim no. 1468: berwasiatlah kebaikan kepada para perempuan.'],
+ ['Gottman & Levenson (2000): kritik, merendahkan (contempt), membela diri berlebihan, dan mendiamkan pasangan adalah prediktor kuat perceraian.'],
+ ['UU 1/1974 Pasal 33: suami istri wajib saling mencintai, menghormati, setia, dan memberi bantuan lahir batin.','BPS 2023: perselisihan dan pertengkaran terus-menerus adalah penyebab perceraian terbanyak.'],
+ 'Bagaimana cara kita menenangkan diri saat marah, dan kata-kata apa yang tidak boleh diucapkan?',['qk','hd','gl','uu','bps']],
+['tg_s4','Membimbing agama keluarga','Mengajak shalat, belajar agama bersama, dan menjadi teladan di rumah.',
+ ['QS At-Tahrim 66:6: peliharalah dirimu dan keluargamu dari api neraka.','QS Thaha 20:132: perintahkan keluargamu shalat dan bersabarlah dalam mengerjakannya.'],
+ [],
+ ['KHI Pasal 80 ayat 3: suami wajib memberi pendidikan agama kepada istri dan kesempatan belajar pengetahuan yang bermanfaat.','BKKBN: fungsi agama adalah fungsi pertama dari 8 fungsi keluarga.'],
+ 'Kebiasaan ibadah apa yang ingin kita bangun bersama, misalnya shalat berjamaah atau kajian rutin?',['qk','khi','bk']],
+['tg_s5','Ikut mengurus rumah dan anak','Rasulullah ﷺ terbiasa membantu pekerjaan rumah. Ayah yang terlibat berdampak baik bagi anak.',
+ ['HR Bukhari no. 676: Aisyah ditanya apa yang dilakukan Nabi di rumah; beliau menjawab, Nabi biasa membantu pekerjaan keluarganya.'],
+ ['Pew Research Center (2007): 62% orang dewasa menilai berbagi pekerjaan rumah penting bagi pernikahan yang berhasil.','Sarkadi dkk. (2008): keterlibatan ayah berhubungan dengan perkembangan sosial, perilaku, dan psikologis anak yang lebih baik.'],
+ ['UU 1/1974 Pasal 33: saling memberi bantuan lahir dan batin.'],
+ 'Pekerjaan rumah apa yang dikerjakan siapa, dan bagaimana jika salah satu sedang lelah atau sakit?',['hd','pw','sk','uu']]],
+i:[
+['tg_i1','Menjaga kehormatan diri dan amanah rumah','Menjaga diri, rahasia keluarga, dan harta saat suami tidak ada.',
+ ['QS An-Nisa 4:34: perempuan yang saleh adalah yang taat dan menjaga diri ketika suaminya tidak ada, karena Allah telah menjaganya.','HR Bukhari no. 893 dan Muslim no. 1829: istri adalah pemimpin di rumah suaminya dan akan dimintai pertanggungjawaban.'],
+ [],
+ ['UU 1/1974 Pasal 33: suami istri wajib saling setia.','KHI Pasal 83 ayat 1: kewajiban utama istri berbakti lahir batin kepada suami dalam batas yang dibenarkan hukum Islam.'],
+ 'Hal apa saja yang menjadi rahasia rumah tangga dan tidak diceritakan ke luar, termasuk ke media sosial?',['qk','hd','uu','khi']],
+['tg_i2','Taat kepada suami dalam kebaikan','Ketaatan berlaku dalam hal yang baik dan tidak melanggar agama. Perbedaan pendapat tetap boleh disampaikan dengan santun.',
+ ['HR Ahmad no. 1661: jika perempuan menjaga shalat lima waktu, puasa Ramadan, kehormatan, dan taat kepada suami, ia dipersilakan masuk surga dari pintu mana saja (dinilai hasan oleh sebagian ulama).','HR Bukhari no. 7257 dan Muslim no. 1840: tidak ada ketaatan dalam maksiat; ketaatan hanya dalam kebaikan.'],
+ ['Gottman dkk. (1998): pasangan yang stabil memulai pembicaraan sulit dengan lembut (soft start-up), bukan dengan kritik.'],
+ ['KHI Pasal 83 ayat 1 dan Pasal 84: kewajiban berbakti dalam batas hukum Islam, dan ketentuan nusyuz.'],
+ 'Bagaimana cara istri menyampaikan ketidaksetujuan supaya didengar, dan bagaimana suami menanggapinya?',['hd','gc','khi']],
+['tg_i3','Mengatur keperluan rumah tangga sehari-hari','Mengelola kebutuhan rumah dengan baik. Ini tanggung jawab yang dijalankan bersama suami, bukan beban sendirian.',
+ ['QS Al-Furqan 25:67: tidak berlebihan dan tidak pula kikir, tetapi di tengah-tengah.'],
+ ['Dew, Britt & Huston (2012): pengelolaan uang yang terbuka mengurangi konflik yang berisiko bagi pernikahan.'],
+ ['UU 1/1974 Pasal 34 ayat 2: istri wajib mengatur urusan rumah tangga sebaik-baiknya.','KHI Pasal 83 ayat 2: istri menyelenggarakan dan mengatur keperluan rumah tangga sehari-hari.','BKKBN: fungsi ekonomi termasuk 8 fungsi keluarga.'],
+ 'Bagaimana kita mencatat belanja bulanan, dan berapa batas belanja yang perlu dibicarakan dulu?',['qk','dw','uu','khi','bk']],
+['tg_i4','Menjaga harta dan meminta izin dalam urusan tertentu','Misalnya puasa sunnah atau menerima tamu yang tidak disukai suami, dilakukan dengan izin dan saling pengertian.',
+ ['HR Bukhari no. 5195 dan Muslim no. 1026: istri tidak berpuasa (sunnah) saat suami ada kecuali dengan izinnya, dan tidak mengizinkan orang masuk rumah tanpa izinnya.'],
+ [],
+ ['UU 1/1974 Pasal 32: suami istri harus mempunyai tempat kediaman yang ditentukan bersama.'],
+ 'Urusan apa yang perlu izin atau kabar satu sama lain, misalnya bepergian, tamu, atau pinjam-meminjam uang?',['hd','uu']],
+['tg_i5','Hak istri yang perlu dipahami bersama','Istri berhak atas mahar, nafkah, perlakuan baik, dan kesempatan belajar atau bekerja sesuai kesepakatan.',
+ ['QS An-Nisa 4:4: berikan mahar kepada perempuan sebagai pemberian yang penuh kerelaan.','QS Al-Baqarah 2:228: para istri mempunyai hak yang seimbang dengan kewajibannya menurut cara yang patut.','HR Bukhari no. 5364 dan Muslim no. 1714: kisah Hindun; ambillah dari harta suamimu yang mencukupi kebutuhanmu dan anakmu dengan cara yang patut.'],
+ [],
+ ['UU 1/1974 Pasal 31 ayat 1–2: hak dan kedudukan istri seimbang, dan masing-masing berhak melakukan perbuatan hukum.','KHI Pasal 80 ayat 3: kesempatan belajar pengetahuan yang bermanfaat.'],
+ 'Apakah istri akan bekerja atau melanjutkan studi? Bagaimana pengaturan waktu dan penghasilannya?',['qk','hd','uu','khi']]],
+b:[
+['tg_b1','Membangun sakinah, mawaddah, rahmah','Tujuan pernikahan: tenang, saling mencintai, dan saling menyayangi.',
+ ['QS Ar-Rum 30:21: Dia menciptakan pasangan agar kamu merasa tenteram, dan menjadikan di antaramu rasa kasih dan sayang.','QS Al-Baqarah 2:187: mereka pakaian bagimu dan kamu pakaian bagi mereka.'],
+ ['Gottman (1994, What Predicts Divorce?): pasangan yang stabil memiliki sekitar 5 interaksi positif untuk setiap 1 interaksi negatif saat berkonflik.'],
+ ['UU 1/1974 Pasal 30 dan 33: kewajiban luhur menegakkan rumah tangga, saling mencintai, menghormati, dan setia.','KHI Pasal 77 ayat 1–2: menegakkan rumah tangga sakinah, mawaddah, dan rahmah.'],
+ 'Kebiasaan kecil apa yang ingin kita jaga setiap hari, misalnya ngobrol 15 menit tanpa HP?',['qk','gm','uu','khi']],
+['tg_b2','Musyawarah dan menyelesaikan konflik','Konflik itu wajar. Yang penting cara menyelesaikannya, dan siapa yang dilibatkan jika buntu.',
+ ['QS Asy-Syura 42:38: urusan diputuskan dengan musyawarah.','QS Al-Baqarah 2:233: keputusan menyapih anak diambil dengan kerelaan dan musyawarah keduanya.','QS An-Nisa 4:35: jika ada persengketaan, utus juru damai dari keluarga laki-laki dan perempuan.'],
+ ['Gottman & Levenson (2000): empat pola komunikasi (kritik, merendahkan, membela diri, mendiamkan) memprediksi perceraian.'],
+ ['BPS 2023: dari sekitar 463 ribu perceraian, lebih dari separuh disebabkan perselisihan dan pertengkaran terus-menerus.'],
+ 'Aturan kita saat bertengkar apa saja, misalnya tidak tidur dalam keadaan marah, dan siapa penengah yang kita percaya?',['qk','gl','bps']],
+['tg_b3','Keuangan keluarga yang terbuka','Sepakati anggaran, tabungan, utang, dan bantuan untuk orang tua sejak awal.',
+ ['QS Al-Furqan 25:67: tidak berlebihan dan tidak kikir.','QS Al-Isra 17:26–27: berikan hak kerabat, dan jangan menghambur-hamburkan harta.'],
+ ['Dew, Britt & Huston (2012): perselisihan keuangan adalah prediktor perceraian yang kuat.'],
+ ['BPS 2023: faktor ekonomi penyebab perceraian terbanyak kedua.','BKKBN: fungsi ekonomi keluarga.'],
+ 'Apakah rekening digabung atau terpisah? Berapa persen untuk tabungan, sedekah, dan orang tua?',['qk','dw','bps','bk']],
+['tg_b4','Kesehatan dan persiapan kehamilan','Cek kesehatan sebelum menikah dan rencanakan jarak kehamilan bersama.',
+ ['QS Al-Baqarah 2:233: para ibu menyusui anaknya dua tahun penuh, dan ayah menanggung nafkahnya.','QS Al-Baqarah 2:195: jangan menjatuhkan diri ke dalam kebinasaan.'],
+ [],
+ ['BKKBN: calon pengantin dianjurkan mengisi Elsimil dan cek kesehatan sekitar 3 bulan sebelum menikah, untuk mencegah anemia dan stunting.'],
+ 'Kapan kita ingin punya anak, dan pemeriksaan kesehatan apa yang akan kita lakukan sebelum menikah?',['qk','bk']],
+['tg_b5','Mendidik anak bersama','Ayah dan ibu sama-sama bertanggung jawab atas pendidikan dan akhlak anak.',
+ ['QS At-Tahrim 66:6: peliharalah dirimu dan keluargamu.','QS Luqman 31:13–19: nasihat Luqman kepada anaknya tentang tauhid, bakti, shalat, dan akhlak.'],
+ ['Sarkadi dkk. (2008): keterlibatan ayah berdampak baik bagi perkembangan anak.'],
+ ['BKKBN: fungsi sosialisasi dan pendidikan termasuk 8 fungsi keluarga.','UU 1/1974 Pasal 45: kedua orang tua wajib memelihara dan mendidik anak sebaik-baiknya.'],
+ 'Nilai apa yang paling ingin kita tanamkan, dan bagaimana pembagian peran mengasuh nanti?',['qk','sk','bk','uu']],
+['tg_b6','Silaturahmi dengan keluarga besar','Menjaga hubungan baik dengan orang tua dan mertua, dengan batas yang disepakati.',
+ ['QS An-Nisa 4:36: berbuat baiklah kepada kedua orang tua dan kerabat.','HR Bukhari no. 5986 dan Muslim no. 2557: siapa yang ingin dilapangkan rezekinya, hendaklah menyambung silaturahmi.'],
+ [],
+ ['UU 1/1974 Pasal 32: tempat kediaman ditentukan bersama oleh suami istri.'],
+ 'Seberapa sering mengunjungi orang tua masing-masing, dan bagaimana jika ada campur tangan keluarga?',['qk','hd','uu']],
+['tg_b7','Ikut bimbingan pranikah','Belajar bersama sebelum menikah membantu menyamakan harapan.',
+ ['QS Al-Hujurat 49:13: saling mengenal (lita‘arafu).'],
+ ['Stanley dkk. (2006): pendidikan pranikah berhubungan dengan kepuasan pernikahan lebih tinggi dan risiko perceraian sekitar 31% lebih rendah.'],
+ ['Kemenag: Bimbingan Perkawinan (Bimwin) untuk calon pengantin, tersedia di KUA setempat.'],
+ 'Kapan kita ikut bimbingan perkawinan di KUA, dan buku apa yang akan kita baca bersama?',['qk','st','bw']]]};
+function tgIds(){var a=[];TGP.forEach(function(g){TG[g[0]].forEach(function(x){a.push(x[0])})});return a}
+function rTgs(){var p=$('p_tgs');if(!p||!TG)return;S.tk=S.tk||{};var v=S.tgv||'s',ids=tgIds(),dn=ids.filter(function(i){return S.done[i]}).length,used={};
+var h='<h2>Tugas suami dan istri</h2><p class="mut">Gambaran hak dan kewajiban dalam pernikahan, lengkap dengan dalil, temuan penelitian, dan rujukan hukum serta sosial di Indonesia. Bahas satu per satu berdua, lalu tulis kesepakatan kalian.</p><div class="card"><div class="row"><b>'+dn+' dari '+ids.length+' topik sudah dibahas</b></div><div class="bar" style="margin-top:8px"><i style="width:'+Math.round(dn/ids.length*100)+'%"></i></div></div><div class="row seg" style="justify-content:flex-start;margin-top:12px">'+TGP.map(function(g){var n=TG[g[0]].filter(function(x){return S.done[x[0]]}).length;return'<button type="button" data-tgv="'+g[0]+'" class="'+(v===g[0]?'on':'')+'">'+g[1]+' <small>'+n+'/'+TG[g[0]].length+'</small></button>'}).join('')+'</div>';
+TG[v].forEach(function(x,j){var k=!!S.done[x[0]];x[7].forEach(function(r){used[r]=1});h+='<div class="card tg'+(k?' dn':'')+'"><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><span class="tn">'+(j+1)+'</span><span style="flex:1"><b class="tt">'+x[1]+'</b><br><span class="mut">'+x[2]+'</span></span></div>'+
+(x[3].length?'<div class="tgs q"><b>Dalil</b><ul>'+x[3].map(function(s){return'<li>'+s+'</li>'}).join('')+'</ul></div>':'')+
+(x[4].length?'<div class="tgs r"><b>Penelitian</b><ul>'+x[4].map(function(s){return'<li>'+s+'</li>'}).join('')+'</ul></div>':'')+
+(x[5].length?'<div class="tgs h"><b>Hukum dan sosial</b><ul>'+x[5].map(function(s){return'<li>'+s+'</li>'}).join('')+'</ul></div>':'')+
+'<div class="tgk"><b>Bahas berdua</b><p>'+x[6]+'</p><textarea data-tk="'+x[0]+'" rows="2" maxlength="400" placeholder="Tulis kesepakatan kalian di sini">'+esc(S.tk[x[0]]||'')+'</textarea><label class="nc'+(k?' d':'')+'" style="margin-top:8px"><input type="checkbox" data-tgd="'+x[0]+'"'+(k?' checked':'')+'><span>Sudah kami bahas</span></label></div></div>'});
+h+='<h2>Rujukan</h2><p class="mut">Nomor hadits mengikuti penomoran yang umum dipakai (misalnya di sunnah.com). Ringkasan ini bukan fatwa: tanyakan hal yang belum jelas kepada ustadz, penghulu, atau penyuluh di KUA, karena sebagian masalah ada perbedaan pendapat ulama.</p><ul class="tgr">'+Object.keys(TGR).map(function(k){return'<li><a href="'+TGR[k][1]+'" target="_blank" rel="noopener">'+TGR[k][0]+'</a></li>'}).join('')+'</ul>';
+p.innerHTML=h}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-tgv]');if(b){S.tgv=b.dataset.tgv;sv();rTgs()}});
+document.addEventListener('change',function(e){var t=e.target;if(t.dataset&&t.dataset.tgd){if(t.checked)S.done[t.dataset.tgd]=1;else delete S.done[t.dataset.tgd];sv();rTgs()}else if(t.dataset&&t.dataset.tk){S.tk=S.tk||{};var v=t.value.trim();if(v)S.tk[t.dataset.tk]=v;else delete S.tk[t.dataset.tk];sv()}});
+rTgs();
 var SU='';
 (function(){var b=$('shb'),p=$('shp'),i=$('shu'),c=$('shc'),w=$('shw'),n=$('shn'),m=$('shm'),tm;
 function u(){return SU||location.href}
