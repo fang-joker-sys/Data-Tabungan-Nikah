@@ -14,7 +14,7 @@
  *
  * Foto disimpan di folder Drive bernama di bawah ini. Simpan URL /exec hanya untuk kalian berdua.
  *
- * MEMPERBARUI skrip (mis. untuk galeri album Google Photos):
+ * MEMPERBARUI skrip (mis. untuk galeri album atau sinkron data):
  * tempel versi baru, Simpan, lalu Terapkan -> Kelola deployment -> ikon pensil ->
  * Versi: "Versi baru" -> Terapkan. Izinkan akses lagi jika diminta. URL /exec tetap sama.
  */
@@ -43,7 +43,7 @@ function own_(id, root) {
 }
 
 function doGet() {
-  return out_({ ok: true, app: 'nikah-foto', v: 2 });
+  return out_({ ok: true, app: 'nikah-foto', v: 3 });
 }
 
 function doPost(e) {
@@ -60,7 +60,7 @@ function doPost(e) {
         if (m.th) { try { tb = Utilities.base64Encode(DriveApp.getFileById(m.th).getBlob().getBytes()); } catch (x) {} }
         items.push({ id: f.getId(), g: m.g, c: m.c || '', v: m.v || '', by: m.by || '', t: m.t || f.getDateCreated().getTime(), tb: tb });
       }
-      return out_({ ok: true, items: items, album: PropertiesService.getScriptProperties().getProperty('album') || '', v: 2 });
+      return out_({ ok: true, items: items, album: PropertiesService.getScriptProperties().getProperty('album') || '', v: 3 });
     }
 
     if (q.a === 'add') {
@@ -81,6 +81,28 @@ function doPost(e) {
       if (dm.th) { try { DriveApp.getFileById(dm.th).setTrashed(true); } catch (x) {} }
       d.setTrashed(true);
       return out_({ ok: true });
+    }
+
+    // Data persiapan (checklist, budget, vendor, tabungan) disimpan sebagai data.json di folder foto.
+    if (q.a === 'getData') {
+      var df = root.getFilesByName('data.json');
+      var rev = +(PropertiesService.getScriptProperties().getProperty('rev') || 0);
+      return out_({ ok: true, data: df.hasNext() ? df.next().getBlob().getDataAsString() : '', rev: rev });
+    }
+    if (q.a === 'putData') {
+      var lock = LockService.getScriptLock();
+      lock.waitLock(20000);
+      try {
+        var pr = PropertiesService.getScriptProperties(), cur = +(pr.getProperty('rev') || 0);
+        var files = root.getFilesByName('data.json');
+        if (cur !== +q.rev) {
+          return out_({ ok: false, conflict: true, rev: cur, data: files.hasNext() ? files.next().getBlob().getDataAsString() : '' });
+        }
+        var body = String(q.data || '');
+        if (files.hasNext()) files.next().setContent(body); else root.createFile('data.json', body, 'application/json');
+        pr.setProperty('rev', String(cur + 1));
+        return out_({ ok: true, rev: cur + 1 });
+      } finally { lock.releaseLock(); }
     }
 
     // Simpan link album Google Photos bersama, supaya muncul di HP Fadhil dan Dian.
