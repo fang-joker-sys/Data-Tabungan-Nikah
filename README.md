@@ -16,3 +16,12 @@ URL `/exec` tidak disimpan di kode website, hanya di browser masing-masing. Foto
 Di menu Dokumentasi, bagian paling atas menampilkan foto dari album bersama Google Photos.
 - Tempel link album (Google Photos → album → Bagikan → **Salin link**). Link disimpan di Drive, jadi otomatis muncul di HP pasangan.
 - Galeri diambil oleh skrip Drive. Jika skrip dipasang sebelum fitur ini ada, perbarui: tempel `google-drive/Code.gs` terbaru, Simpan, lalu **Terapkan → Kelola deployment → pensil → Versi baru → Terapkan**, dan izinkan akses lagi.
+
+## Sinkron data dan cadangan
+Menu **Sinkron dan cadangan** di Dashboard.
+- **Otomatis:** jika Google Drive sudah tersambung (menu Dokumentasi), checklist, budget, tanggal, vendor, pengeluaran, mahar, dan tabungan tersimpan di `data.json` di folder Drive dan tersinkron ke kedua HP. Skrip yang dipasang sebelum fitur ini perlu diperbarui (Versi baru).
+- **Manual:** *Kirim lewat WhatsApp* membuat link berisi data; pasangan cukup membukanya. Data digabung: centang dari dua HP tetap ada, perubahan terbaru yang dipakai.
+- **File cadangan:** simpan dan buka file `.json` untuk berjaga-jaga.
+
+## Pasang sebagai aplikasi
+Website bisa dipasang di layar utama (Android: tombol *Pasang* di Dashboard; iPhone: Safari → Bagikan → Tambahkan ke Layar Utama) dan tetap terbuka saat offline.
