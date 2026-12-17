@@ -13,8 +13,13 @@
  * 4. Salin "URL aplikasi web" (berakhiran /exec), lalu tempel di website: menu Dokumentasi.
  *
  * Foto disimpan di folder Drive bernama di bawah ini. Simpan URL /exec hanya untuk kalian berdua.
+ *
+ * MEMPERBARUI skrip (mis. untuk galeri album Google Photos):
+ * tempel versi baru, Simpan, lalu Terapkan -> Kelola deployment -> ikon pensil ->
+ * Versi: "Versi baru" -> Terapkan. Izinkan akses lagi jika diminta. URL /exec tetap sama.
  */
 var FOLDER = 'Persiapan Fadhil dan Dian - Foto';
+var ALBUM_RE = /^https:\/\/(photos\.app\.goo\.gl|photos\.google\.com|goo\.gl\/photos)\//;
 
 function folder_(name, parent) {
   var it = parent ? parent.getFoldersByName(name) : DriveApp.getFoldersByName(name);
@@ -38,7 +43,7 @@ function own_(id, root) {
 }
 
 function doGet() {
-  return out_({ ok: true, app: 'nikah-foto', v: 1 });
+  return out_({ ok: true, app: 'nikah-foto', v: 2 });
 }
 
 function doPost(e) {
@@ -55,7 +60,7 @@ function doPost(e) {
         if (m.th) { try { tb = Utilities.base64Encode(DriveApp.getFileById(m.th).getBlob().getBytes()); } catch (x) {} }
         items.push({ id: f.getId(), g: m.g, c: m.c || '', v: m.v || '', by: m.by || '', t: m.t || f.getDateCreated().getTime(), tb: tb });
       }
-      return out_({ ok: true, items: items });
+      return out_({ ok: true, items: items, album: PropertiesService.getScriptProperties().getProperty('album') || '', v: 2 });
     }
 
     if (q.a === 'add') {
@@ -76,6 +81,33 @@ function doPost(e) {
       if (dm.th) { try { DriveApp.getFileById(dm.th).setTrashed(true); } catch (x) {} }
       d.setTrashed(true);
       return out_({ ok: true });
+    }
+
+    // Simpan link album Google Photos bersama, supaya muncul di HP Fadhil dan Dian.
+    if (q.a === 'setAlbum') {
+      var nu = String(q.url || '').trim();
+      if (nu && !ALBUM_RE.test(nu)) throw new Error('Link album Google Photos tidak valid');
+      PropertiesService.getScriptProperties().setProperty('album', nu);
+      CacheService.getScriptCache().remove('album');
+      return out_({ ok: true, album: nu });
+    }
+
+    // Ambil daftar foto dari album bersama Google Photos (link "Siapa saja yang memiliki link").
+    if (q.a === 'album') {
+      var au = PropertiesService.getScriptProperties().getProperty('album') || '';
+      if (!au) return out_({ ok: true, url: '', photos: [] });
+      var cache = CacheService.getScriptCache(), hit = q.fresh ? null : cache.get('album');
+      if (hit) return out_({ ok: true, url: au, photos: JSON.parse(hit) });
+      var res = UrlFetchApp.fetch(au, { followRedirects: true, muteHttpExceptions: true });
+      if (res.getResponseCode() !== 200) throw new Error('Album tidak bisa dibuka (kode ' + res.getResponseCode() + '). Pastikan berbagi link album aktif.');
+      var html = res.getContentText(), re = /\["(https:\/\/lh3\.googleusercontent\.com\/pw\/[^"]+)",(\d+),(\d+)/g, seen = {}, ph = [], m;
+      while ((m = re.exec(html))) {
+        if (seen[m[1]]) continue;
+        seen[m[1]] = 1;
+        ph.push({ u: m[1], w: +m[2], h: +m[3] });
+      }
+      try { cache.put('album', JSON.stringify(ph), 300); } catch (x) {}
+      return out_({ ok: true, url: au, photos: ph });
     }
 
     return out_({ ok: false, err: 'Aksi tidak dikenal' });
